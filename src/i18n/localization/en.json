@@ -27,7 +27,10 @@
             "custom_speed": "Use Custom Speed",
             "speed_val": "Custom Speed: {0} / 20",
 
+            "see_player_info": "See Player Info",
+            "see_roles": "See Roles",
             "no_shadows": "No Shadows",
+            "reveal_votes": "Reveal Votes",
             "custom_zoom": "Use Custom Zoom",
             "zoom_val": "Custom Zoom: {0} / 30",
 

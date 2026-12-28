@@ -27,7 +27,10 @@
             "custom_speed": "Use Custom Speed",
             "speed_val": "Custom Speed: {0} / 20",
 
+            "see_player_info": "Spielerinformationen anzeigen",
+            "see_roles": "Rollen anzeigen",
             "no_shadows": "Keine Schatten",
+            "reveal_votes": "Stimmen aufdecken",
             "custom_zoom": "Use Custom Zoom",
             "zoom_val": "Custom Zoom: {0} / 30",
 

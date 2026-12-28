@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 ### Added
 
 - No Kill Cooldown
+- Reveal Votes
+- See Player Info
+- See Roles
 - Skip Meeting
 - No Disconnect Penalties
 - Zoom Out

@@ -134,6 +134,11 @@ export class UnityUtils {
         gameObject.method<void>("SetActive").invoke(active);
     }
 
+    /** Wrapper over UnityEngine::Object::DestroyImmediate */
+    static DestroyImmediate(object: Il2Cpp.Object): void {
+        this.Object.method<void>("DestroyImmediate", 1).invoke(object);
+    }
+
     /** Creates a callback wrapper over UnityUtils.runInMain */
     static run<T extends any[]>(action: (...args: T) => void): (...args: T) => void {
         return (...args: T) => {

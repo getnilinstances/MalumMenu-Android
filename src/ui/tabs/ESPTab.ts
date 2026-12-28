@@ -13,8 +13,26 @@ export class ESPTab {
         add(esp);
 
         add(
+            layout.toggle(I18n.t("menu.functions.see_player_info"), (state: boolean) => {
+                State.seePlayerInfo = state;
+            })
+        );
+
+        add(
+            layout.toggle(I18n.t("menu.functions.see_roles"), (state: boolean) => {
+                State.seeRoles = state;
+            })
+        );
+
+        add(
             layout.toggle(I18n.t("menu.functions.no_shadows"), (state: boolean) => {
                 State.noShadows = state;
+            })
+        );
+
+        add(
+            layout.toggle(I18n.t("menu.functions.reveal_votes"), (state: boolean) => {
+                State.revealVotes = state;
             })
         );
 
