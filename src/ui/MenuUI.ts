@@ -3,27 +3,21 @@ import Java from "frida-java-bridge";
 import { Composer, waitForInit } from "frida-java-menu";
 
 import { Constants } from "../data/Constants";
-import { createVelocityConfig } from "../data/LayoutConfig";
+import { createM3Config } from "../data/LayoutConfig";
 
 import { I18n } from "../i18n/I18n";
 
 import { Logger } from "../logger/Logger";
 
-import { VelocityLayout } from "./velocity/VelocityLayout";
-import { DebugTab } from "./tabs/DebugTab";
-import { MovementTab } from "./tabs/MovementTab";
-import { ESPTab } from "./tabs/ESPTab";
-import { RolesTab } from "./tabs/RolesTab";
-import { ShipTab } from "./tabs/ShipTab";
-import { ChatTab } from "./tabs/ChatTab";
+import { M3Layout } from "./m3/M3Layout";
 import { HostTab } from "./tabs/HostTab";
-import { PassiveTab } from "./tabs/PassiveTab";
-import { OtherTab } from "./tabs/OtherTab";
+import { LobbyTab } from "./tabs/LobbyTab";
+import { ShipTab } from "./tabs/ShipTab";
 
 export class MenuUI {
     private static readonly tag = "MenuUI";
 
-    static layout: VelocityLayout;
+    static layout: M3Layout;
 
     static init(): void {
         if (Java.available) {
@@ -35,42 +29,38 @@ export class MenuUI {
     }
 
     private static build(): void {
-        const layout = new VelocityLayout(createVelocityConfig());
-        MenuUI.layout = layout;
+        let stage = "layout";
+        let composer: Composer | undefined;
 
-        const title = I18n.t("menu.info.title");
-        const desc = I18n.t("menu.info.desc", Constants.VERSION, Il2Cpp.application.version!);
+        try {
+            const layout = new M3Layout(createM3Config());
+            MenuUI.layout = layout;
 
-        const composer = new Composer(title, desc, layout);
-        composer.icon(Constants.MOD_MENU_ICON_URL, "Web");
+            stage = "composer";
+            const title = I18n.t("menu.info.title");
+            const desc = I18n.t("menu.info.desc", Constants.VERSION, Il2Cpp.application.version!);
 
-        const movement = layout.addPage("movement", I18n.t("menu.velocity.pages.movement"), "➤", [I18n.t("menu.velocity.tabs.main")]);
-        const esp = layout.addPage("esp", I18n.t("menu.velocity.pages.esp"), "◉", [I18n.t("menu.velocity.tabs.visuals"), I18n.t("menu.velocity.tabs.camera")]);
-        const roles = layout.addPage("roles", I18n.t("menu.velocity.pages.roles"), "★", [I18n.t("menu.velocity.tabs.main")]);
-        const ship = layout.addPage("ship", I18n.t("menu.velocity.pages.ship"), "▲", [
-            I18n.t("menu.velocity.tabs.meeting"),
-            I18n.t("menu.velocity.tabs.vents")
-        ]);
-        const chat = layout.addPage("chat", I18n.t("menu.velocity.pages.chat"), "✉", [I18n.t("menu.velocity.tabs.main")]);
-        const host = layout.addPage("host", I18n.t("menu.velocity.pages.host"), "♛", [I18n.t("menu.velocity.tabs.main")]);
-        const passive = layout.addPage("passive", I18n.t("menu.velocity.pages.passive"), "✦", [
-            I18n.t("menu.velocity.tabs.general"),
-            I18n.t("menu.velocity.tabs.extras")
-        ]);
-        const other = layout.addPage("other", I18n.t("menu.velocity.pages.other"), "☰", [I18n.t("menu.velocity.tabs.general")]);
-        const debug = layout.addPage("debug", I18n.t("menu.velocity.pages.debug"), "⚙", [I18n.t("menu.velocity.tabs.system")]);
+            composer = new Composer(title, desc, layout);
+            composer.icon(Constants.MOD_MENU_ICON_BASE64, "Normal");
 
-        MovementTab.draw(movement.tab(0));
-        ESPTab.draw(esp.tab(0), esp.tab(1));
-        RolesTab.draw(roles.tab(0));
-        ShipTab.draw(ship.tab(0), ship.tab(1));
-        ChatTab.draw(chat.tab(0));
-        HostTab.draw(host.tab(0));
-        PassiveTab.draw(passive.tab(0), passive.tab(1));
-        OtherTab.draw(other.tab(0));
-        DebugTab.draw(debug.tab(0));
+            stage = "host";
+            layout.addDestination("host", "✦", I18n.t("menu.m3.destinations.host"), tab => HostTab.draw(tab));
+            stage = "lobby";
+            layout.addDestination("lobby", "♛", I18n.t("menu.m3.destinations.lobby"), tab => LobbyTab.draw(tab));
+            stage = "ship";
+            layout.addDestination("ship", "▲", I18n.t("menu.m3.destinations.ship"), tab => ShipTab.draw(tab));
 
-        layout.finishBuild();
-        composer.show();
+            stage = "finish";
+            layout.finishBuild();
+            stage = "show";
+            composer.show();
+        } catch (error) {
+            Logger.errorToast(error, `Ethereal UI failed at ${stage}:`);
+            try {
+                if (composer && stage !== "show") composer.hide();
+            } catch {
+                // ignore cleanup failures
+            }
+        }
     }
 }

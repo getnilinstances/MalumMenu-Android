@@ -1,49 +1,62 @@
+import { State } from "../../data/State";
 import { I18n } from "../../i18n/I18n";
 import { UnityUtils } from "../../utils/UnityUtils";
 import { ModuleManager } from "../../core/ModuleManager";
 import { HostModule } from "../../modules/Host";
-import { State } from "../../data/State";
-import type { VelocityTab } from "../velocity/VelocityLayout";
+import type { M3Tab } from "../m3/M3Layout";
 
 export class HostTab {
-    static draw(tab: VelocityTab) {
-        tab.card(I18n.t("menu.velocity.cards.host"), card => {
+    static draw(tab: M3Tab) {
+        tab.card(I18n.t("menu.m3.cards.combat"), card => {
             card.toggle(I18n.t("menu.functions.no_kill_cooldown"), (state: boolean) => {
                 State.noKillCooldown = state;
             });
-
-            card.button(
-                I18n.t("menu.functions.force_start_game"),
-                UnityUtils.run(() => ModuleManager.get(HostModule)?.forceStartGame())
-            );
-
-            card.button(
-                I18n.t("menu.functions.skip_meeting"),
-                UnityUtils.run(() => ModuleManager.get(HostModule)?.skipMeeting())
+            card.toggle(
+                I18n.t("menu.functions.ban_mid_game"),
+                (state: boolean) => {
+                    State.banMidGame = state;
+                },
+                I18n.t("menu.functions.ban_mid_game_desc")
             );
         });
 
-        // Hydra-inspired host toggles
-        tab.card(I18n.t("menu.velocity.cards.lobby"), card => {
-            card.toggle(I18n.t("menu.functions.no_game_end"), (state: boolean) => {
-                State.noGameEnd = state;
+        tab.card(I18n.t("menu.m3.cards.player_filter"), card => {
+            card.toggle(
+                I18n.t("menu.functions.block_low_levels"),
+                (state: boolean) => {
+                    State.blockLowLevels = state;
+                },
+                I18n.t("menu.functions.block_low_levels_desc")
+            );
+            card.slider(I18n.t("menu.functions.min_level"), 1, 100, State.blockLowLevelsMin, (value: number) => {
+                State.blockLowLevelsMin = value;
             });
+        });
 
-            card.toggle(I18n.t("menu.functions.disable_meetings"), (state: boolean) => {
-                State.disableMeetings = state;
+        tab.card(I18n.t("menu.m3.cards.role"), card => {
+            card.toggle(
+                I18n.t("menu.functions.force_my_role"),
+                (state: boolean) => {
+                    State.assignRoles = state;
+                },
+                I18n.t("menu.functions.force_my_role_desc")
+            );
+            const roles = ModuleManager.get(HostModule)?.getAssignableRoles() ?? ["Crewmate", "Impostor"];
+            const selected = Math.max(0, roles.indexOf(State.assignedRole));
+            card.choice(I18n.t("menu.functions.assign_role"), roles, selected, (index: number) => {
+                State.assignedRole = roles[index] ?? State.assignedRole;
             });
+        });
 
-            card.toggle(I18n.t("menu.functions.disable_vent_clean"), (state: boolean) => {
-                State.disableVentClean = state;
-            });
-
-            card.toggle(I18n.t("menu.functions.disable_zipline"), (state: boolean) => {
-                State.disableZipline = state;
-            });
-
-            card.toggle(I18n.t("menu.functions.disable_spore_triggers"), (state: boolean) => {
-                State.disableSporeTriggers = state;
-            });
+        tab.card(I18n.t("menu.m3.cards.map"), card => {
+            card.toggle(
+                I18n.t("menu.functions.flip_skeld"),
+                UnityUtils.run((state: boolean) => {
+                    State.flipSkeld = state;
+                    ModuleManager.get(HostModule)?.setFlipSkeld(state);
+                }),
+                I18n.t("menu.functions.flip_skeld_desc")
+            );
         });
     }
 }

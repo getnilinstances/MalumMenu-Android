@@ -8,7 +8,6 @@ import { Constants } from "./data/Constants";
 import { I18n } from "./i18n/I18n";
 
 import { Logger } from "./logger/Logger";
-import { UnityLogger } from "./logger/UnityLogger";
 
 import { MenuUI } from "./ui/MenuUI";
 
@@ -22,11 +21,17 @@ class Ethereal {
             Logger.infoGreen(`Ethereal ${Constants.VERSION}, Game Version: ${Il2Cpp.application.version!}`);
             I18n.init();
             AssemblyHelper.init();
-            UnityLogger.init();
             UnityUtils.init();
             ModuleManager.initAll();
             MenuUI.init();
-        }).catch(error => Logger.error(`Failed to initialize script: ${error}`));
+        }).catch(error => {
+            Logger.error(`Failed to initialize script: ${error}`);
+            try {
+                Logger.errorToast(error, "Ethereal init failed:");
+            } catch {
+                // Toast unavailable
+            }
+        });
     }
 }
 

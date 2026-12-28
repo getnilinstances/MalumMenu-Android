@@ -1,29 +1,23 @@
 import type { GenericConfig } from "frida-java-menu";
 
 import { I18n } from "../i18n/I18n";
+import { M3 } from "../ui/m3/Theme";
 
-import { VELOCITY_THEMES } from "../ui/velocity/Theme";
-
-/**
- * Ethereal menu configuration for the Velocity-styled layout.
- * Built lazily (after I18n.init) so the window chrome uses the active locale.
- */
-export function createVelocityConfig(): GenericConfig {
-    const theme = VELOCITY_THEMES[0];
-
+/** Material 3 Expressive configuration for the host-only Ethereal menu. */
+export function createM3Config(): GenericConfig {
     return {
         color: {
-            primaryText: theme.text,
-            secondaryText: theme.accent,
-            buttonBg: theme.dark,
-            layoutBg: theme.elevated,
-            collapseBg: theme.elevated,
-            categoryBg: theme.accent,
-            menu: theme.elevated
+            primaryText: M3.color.onSurface,
+            secondaryText: M3.color.onSurfaceVariant,
+            buttonBg: M3.color.surfaceContainer,
+            layoutBg: M3.color.surfaceContainerLow,
+            collapseBg: M3.color.surfaceContainerHigh,
+            categoryBg: M3.color.primaryContainer,
+            menu: M3.color.surface
         },
         menu: {
             width: 700,
-            height: 450,
+            height: 480,
             x: 100,
             y: 100
         },

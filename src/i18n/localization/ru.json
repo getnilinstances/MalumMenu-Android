@@ -7,134 +7,57 @@
     "menu": {
         "info": {
             "title": "Ethereal",
-            "desc": "v{0} ({1}) — Velocity UI"
+            "desc": "v{0} ({1}) — Host Edition"
         },
-        "velocity": {
-            "search": "Поиск",
-            "search_hint": "Что найти?",
-            "no_results": "ничего не найдено",
-            "ok": "ОК",
-            "cancel": "Отмена",
-            "pages": {
-                "movement": "Передвижение",
-                "esp": "ESP",
-                "roles": "Роли",
-                "ship": "Корабль",
-                "chat": "Чат",
+        "m3": {
+            "subtitle": "ТОЛЬКО ХОСТ • MATERIAL 3 EXPRESSIVE",
+            "exit": "Выход",
+            "destinations": {
                 "host": "Хост",
-                "passive": "Пассивные",
-                "other": "Прочее",
-                "debug": "Отладка"
-            },
-            "tabs": {
-                "main": "основное",
-                "visuals": "визуал",
-                "camera": "камера",
-                "meeting": "собрание",
-                "vents": "венты",
-                "general": "общее",
-                "extras": "дополнительно",
-                "system": "система"
+                "lobby": "Лобби",
+                "ship": "Корабль"
             },
             "cards": {
-                "movement": "передвижение",
-                "speed": "скорость",
-                "cooldowns": "перезарядки",
-                "player_info": "инфо игроков",
-                "visibility": "видимость",
-                "camera": "камера",
-                "tasks": "задания",
-                "roles": "роли",
-                "self": "себе",
-                "meeting": "собрание",
-                "sabotage": "саботаж",
-                "vents": "венты",
-                "chat": "чат",
-                "host": "хост",
-                "lobby": "лобби",
-                "cosmetics_display": "косметика и экран",
-                "fun": "развлечения",
-                "performance": "производительность",
-                "language": "язык",
-                "links": "ссылки",
-                "system": "система",
-                "actions": "действия"
+                "combat": "Бой",
+                "player_filter": "Фильтр игроков",
+                "role": "Роль",
+                "map": "Карта",
+                "lobby_actions": "Действия лобби",
+                "lobby_rules": "Правила лобби",
+                "meeting": "Собрание",
+                "vents": "Венты"
             }
         },
-        "tabs": {
-            "debug": "<b>——— Отладка ———</b>",
-            "movement": "<b>——— Передвижение ———</b>",
-            "esp": "<b>——— ESP ———</b>",
-            "roles": "<b>——— Роли ———</b>",
-            "ship": "<b>——— Корабль ———</b>",
-            "passive": "<b>——— Пассивные функции ———</b>",
-            "other": "<b>——— Прочее ———</b>"
-        },
         "functions": {
-            "go_to_main_menu": "Вернуться в главное меню",
-
-            "noclip": "NoClip",
-            "custom_speed": "Пользовательская скорость",
-            "speed_val": "Скорость: {0} / 20",
-            "no_ladder_cooldown": "Без перезарядки лестниц",
-            "no_zipline_cooldown": "Без перезарядки зиплайнов",
-
-            "see_player_info": "Показывать информацию об игроках",
-            "see_roles": "Показывать роли",
-            "no_shadows": "Отключить тени",
-            "reveal_votes": "Раскрыть голоса",
-            "see_ghosts": "Показывать призраков",
-            "custom_zoom": "Пользовательский зум",
-            "zoom_val": "Зум: {0} / 30",
-
-            "complete_my_tasks": "Выполнить мои задания",
-            "infinite_interaction_range": "Бесконечная дальность взаимодействия",
-            "no_shapeshift_animation": "Без анимации превращения",
-            "unlimited_meetings": "Бесконечные экстренные собрания",
-
-            "call_meeting": "Созвать экстренное собрание",
-            "sabotage_reactor": "Саботировать реактор",
-            "open_sabotage_map": "Открыть карту саботажа",
-            "unlock_vents": "Разблокировать венты",
-            "kick_vents": "Выгнать всех из вентов",
-            "walk_in_vents": "Свободно двигаться в венте",
-
-            "enable_chat": "Включить чат",
-
             "no_kill_cooldown": "Без перезарядки убийства",
+            "ban_mid_game": "Бан во время игры",
+            "ban_mid_game_desc": "Разрешает банить игроков во время раунда",
+            "block_low_levels": "Блокировка низких уровней",
+            "block_low_levels_desc": "Кикает игроков ниже минимального уровня при входе",
+            "min_level": "Минимальный уровень",
+            "force_my_role": "Выдать себе роль",
+            "force_my_role_desc": "Назначает выбранную роль при старте игры",
+            "assign_role": "Роль",
+            "flip_skeld": "Перевернуть Skeld (Dleks)",
+            "flip_skeld_desc": "Меняет местами префабы карт Skeld и Dleks",
             "force_start_game": "Принудительно начать игру",
             "skip_meeting": "Пропустить собрание",
-            "no_game_end": "Отключить конец игры",
+            "disable_game_end": "Отключить конец игры",
             "disable_meetings": "Отключить собрания",
             "disable_vent_clean": "Отключить очистку вентов",
             "disable_zipline": "Отключить зиплайны",
             "disable_spore_triggers": "Отключить триггеры спор",
-
-            "unlock_cosmetics": "Разблокировать косметику",
-            "full_resolution": "Полное разрешение",
-            "no_penalties": "Без штрафов за отключение",
-            "disable_analytics": "Отключить аналитику",
-
-            "uwuify": "UwU?",
-            "keyboard_mode": "Режим клавиатуры",
-            "keyboard_mode_note": "Требуется физическая клавиатура. Сенсорное управление может не работать.",
-            "unlock_fps": "Разблокировать FPS"
-        },
-        "other": {
-            "language": "Выбрать язык",
-            "github_url": "Репозиторий на GitHub (Поставьте звезду!)",
-            "discord_url": "Сервер Discord",
-            "pc_version_url": "MalumMenu для ПК",
-            "changelog": "Открыть список изменений"
+            "call_meeting": "Созвать собрание",
+            "kick_vents": "Выгнать всех из вентов"
         },
         "toasts": {
-            "no_overlay_permission": "Для отображения меню необходимо разрешение на показ поверх других приложений",
+            "no_overlay_permission": "Для показа меню нужно разрешение на отображение поверх других приложений",
             "hide_button": "Скрыть",
             "close_button": "Закрыть",
             "hide_callback": "Иконка скрыта",
-            "kill_callback": "Меню отключено",
-            "exit_game": "Зажмите кнопку, чтобы закрыть игру",
-            "on_locale_changed": "Язык мод-меню изменен: {0}. Перезапустите игру, чтобы применить изменения."
+            "kill_callback": "Меню остановлено",
+            "exit_game": "Удерживайте «Выход», чтобы закрыть игру",
+            "on_locale_changed": "Язык изменён на {0}, перезапустите игру"
         }
     }
 }

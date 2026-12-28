@@ -1,28 +1,13 @@
 import { BaseModule } from "./BaseModule";
 
 import { HostModule } from "../modules/Host";
-import { KeyboardModule } from "../modules/Keyboard";
-import { PassiveModule } from "../modules/Passive";
-import { PlayerModule } from "../modules/Player";
-import { ShipModule } from "../modules/Ship";
-import { TweaksModule } from "../modules/Tweaks";
-import { UwUifyModule } from "../modules/UwUify";
 
 import { Logger } from "../logger/Logger";
 
 export class ModuleManager {
     public readonly name = "ModuleManager";
 
-    // prettier-ignore
-    private static modules: BaseModule[] = [
-        new HostModule(),
-        new KeyboardModule(),
-        new PassiveModule(),
-        new PlayerModule(),
-        new ShipModule(),
-        new TweaksModule(),
-        new UwUifyModule()
-    ];
+    private static modules: BaseModule[] = [new HostModule()];
 
     /** Initializes all modules by calling init() in module */
     static initAll() {

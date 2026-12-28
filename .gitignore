@@ -32,3 +32,7 @@ keystore.properties
 *.keystore
 *.jks
 .signing/
+
+# Local APKs / signatures
+*.apk
+*.idsig

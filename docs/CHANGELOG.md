@@ -22,6 +22,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - APK build pipeline now signs the patched APK through Gradle and verifies the signature before uploading/releasing
 - CI release artifacts are named `Ethereal.apk` / `ethereal-agent`
 
+## [3.1.0] - Ethereal Host Edition
+
+### Added
+
+- Material 3 Expressive GUI (replaces Velocity UI): M3 color roles/surface tokens, navigation rail with springy shape-morph indicator, M3 switches/sliders/chips/buttons, tonal cards, expressive motion and bold typography
+- Hydra host features: Ban Mid Game, Block Low Levels (+ min level), Force My Role (+ role selector), Flip Skeld
+- Small top app bar actions for language switching and exit
+
+### Removed
+
+- Velocity UI theme/layout/widgets and their i18n strings
+- All non-host features (movement, ESP/nametags/reveal votes, roles, chat, passive, debug, links) and their modules/hooks/state/i18n
+
+### Notes
+
+- Google Play Games sign-in cannot work on re-signed APKs (certificate check happens in Google Play Services); use a registered signing key with `signReleaseApk` or a guest/EOS account.
+
 ## [Unreleased]
 
 ### Added
