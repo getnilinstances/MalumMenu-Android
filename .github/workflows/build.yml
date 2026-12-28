@@ -2,6 +2,9 @@ name: CI
 
 on: [ "push", "pull_request", "workflow_dispatch" ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -58,3 +61,21 @@ jobs:
       with:
         path: data/MalumMenu.apk
         archive: false
+
+    - name: Publish release
+      if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        VERSION=$(grep -oP 'VERSION:\s*"\K[^"]+' src/data/Constants.ts)
+        TAG="v${VERSION}-${GITHUB_SHA::7}"
+        if gh release view "$TAG" >/dev/null 2>&1; then
+          gh release upload "$TAG" data/MalumMenu.apk dist/agent.js --clobber
+          gh release edit "$TAG" --latest
+        else
+          gh release create "$TAG" data/MalumMenu.apk dist/agent.js \
+            --target "$GITHUB_SHA" \
+            --title "MalumMenu-Android $TAG" \
+            --generate-notes \
+            --latest
+        fi
