@@ -13,6 +13,11 @@ import { M3Layout } from "./m3/M3Layout";
 import { HostTab } from "./tabs/HostTab";
 import { LobbyTab } from "./tabs/LobbyTab";
 import { ShipTab } from "./tabs/ShipTab";
+import { MovementTab } from "./tabs/MovementTab";
+import { ESPTab } from "./tabs/ESPTab";
+import { RolesTab } from "./tabs/RolesTab";
+import { ChatTab } from "./tabs/ChatTab";
+import { PassiveTab } from "./tabs/PassiveTab";
 
 export class MenuUI {
     private static readonly tag = "MenuUI";
@@ -49,6 +54,16 @@ export class MenuUI {
             layout.addDestination("lobby", "♛", I18n.t("menu.m3.destinations.lobby"), tab => LobbyTab.draw(tab));
             stage = "ship";
             layout.addDestination("ship", "▲", I18n.t("menu.m3.destinations.ship"), tab => ShipTab.draw(tab));
+            stage = "movement";
+            layout.addDestination("movement", "➤", I18n.t("menu.m3.destinations.movement"), tab => MovementTab.draw(tab));
+            stage = "esp";
+            layout.addDestination("esp", "◉", I18n.t("menu.m3.destinations.esp"), tab => ESPTab.draw(tab));
+            stage = "roles";
+            layout.addDestination("roles", "★", I18n.t("menu.m3.destinations.roles"), tab => RolesTab.draw(tab));
+            stage = "chat";
+            layout.addDestination("chat", "✉", I18n.t("menu.m3.destinations.chat"), tab => ChatTab.draw(tab));
+            stage = "passive";
+            layout.addDestination("passive", "✦", I18n.t("menu.m3.destinations.passive"), tab => PassiveTab.draw(tab));
 
             stage = "finish";
             layout.finishBuild();

@@ -1,13 +1,41 @@
 export const State = {
-    // Host-only toggles (original HostModule)
+    noclip: false,
+
+    customSpeed: false,
+    speed: 5,
+    noShadows: false,
+    seeRoles: false,
+    seePlayerInfo: false,
+    revealVotes: false,
+    customZoom: false,
+    zoom: 3,
+    unlockVents: false,
+    walkInVents: false,
+
+    enableChat: false,
+
     noKillCooldown: false,
 
-    // Hydra-inspired host toggles
+    unlockCosmetics: false,
+    noPenalties: false,
+    disableAnalytics: false,
+    uwuifyMode: false,
+    keyboardMode: false,
+
+    // Hydra-inspired features
+    seeGhosts: false,
+    noLadderCooldown: false,
+    noZiplineCooldown: false,
+    unlockFps: false,
+    unlimitedMeetings: false,
+    noShapeshiftAnimation: false,
+    infiniteInteractionRange: false,
     noGameEnd: false,
     disableMeetings: false,
     disableVentClean: false,
     disableZipline: false,
-    disableSporeTriggers: false,
+    disableSporeTriggers: false
+,
     banMidGame: false,
     blockLowLevels: false,
     blockLowLevelsMin: 20,

@@ -33,6 +33,7 @@ import {
     activityInstance,
     app,
     config,
+    instance,
     parseColor,
     sharedPreferences
 } from "frida-java-menu";
@@ -407,6 +408,13 @@ export class M3Layout extends GenericLayout {
         this.languageChip.onClickListener = () => this.cycleLocale();
         topBar.instance.addView(this.languageChip.instance, linearParams(WRAP_CONTENT, WRAP_CONTENT, 0, [0, 0, px(8), 0]));
 
+        const minimizeButton = makeText(I18n.t("menu.m3.minimize"), 13, M3.color.onSurface, { bold: true, gravity: CENTER });
+        minimizeButton.padding = [px(14), px(8), px(14), px(8)];
+        minimizeButton.instance.setBackground(rounded(M3.color.surfaceContainerHigh, M3.shape.large));
+        minimizeButton.instance.setClickable(true);
+        minimizeButton.onClickListener = () => this.minimizeMenu();
+        topBar.instance.addView(minimizeButton.instance, linearParams(WRAP_CONTENT, WRAP_CONTENT, 0, [0, 0, px(8), 0]));
+
         this.exitButton = makeText(I18n.t("menu.m3.exit"), 13, M3.color.error, { bold: true, gravity: CENTER });
         this.exitButton.padding = [px(14), px(8), px(14), px(8)];
         this.exitButton.instance.setBackground(rounded(withAlpha(M3.color.error, 0.12), M3.shape.large, withAlpha(M3.color.error, 0.5), 1));
@@ -431,18 +439,32 @@ export class M3Layout extends GenericLayout {
         body.orientation = HORIZONTAL;
         body.layoutParams = linearParams(MATCH_PARENT, 0, 1);
 
+        const railScroll = new Layout(Api.ScrollView);
+        railScroll.instance.setVerticalScrollBarEnabled(false);
+        railScroll.instance.setBackground(rounded(M3.color.surfaceContainerLow, M3.shape.huge));
+        railScroll.layoutParams = linearParams(px(80), MATCH_PARENT);
+
         this.rail = new Layout(Api.LinearLayout);
         this.rail.orientation = VERTICAL;
         this.rail.padding = [px(6), px(8), px(6), px(8)];
-        this.rail.instance.setBackground(rounded(M3.color.surfaceContainerLow, M3.shape.huge));
-        this.rail.layoutParams = linearParams(px(80), MATCH_PARENT);
+        railScroll.instance.addView(this.rail.instance, frameParams(MATCH_PARENT, WRAP_CONTENT));
 
         this.contentFrame = this.layout;
         this.contentFrame.layoutParams = linearParams(0, MATCH_PARENT, 1, [px(12), 0, 0, 0]);
 
-        body.instance.addView(this.rail.instance, this.rail.layoutParams);
+        body.instance.addView(railScroll.instance, railScroll.layoutParams);
         body.instance.addView(this.contentFrame.instance, this.contentFrame.layoutParams);
         this.me.instance.addView(body.instance, body.layoutParams);
+    }
+
+    private minimizeMenu(): void {
+        try {
+            instance.$icon.visibility = VISIBLE;
+            instance.$icon.alpha = config.icon.alpha;
+            this.me.visibility = GONE;
+        } catch (error) {
+            this.logError("minimize", error);
+        }
     }
 
     private cycleLocale(): void {
