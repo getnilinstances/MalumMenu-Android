@@ -125,7 +125,19 @@
             "flip_skeld_desc": "Swap the Skeld and Dleks map prefabs",
             "disable_game_end": "Disable Game End",
             "speed_label": "Custom Speed",
-            "zoom_label": "Custom Zoom"
+            "zoom_label": "Custom Zoom",
+            "anticheat_enabled": "Enable Anticheat",
+            "anticheat_notify": "Send Notifications",
+            "anticheat_discard": "Discard Invalid RPCs",
+            "anticheat_punishment": "Punishment",
+            "ac_enter_vent": "Enter Vent",
+            "ac_exit_vent": "Exit Vent",
+            "ac_snap_to": "SnapTo (Teleport)",
+            "ac_report_dead_body": "Report Dead Body",
+            "ac_exiled": "Exiled",
+            "ac_play_animation": "Play Animation",
+            "ac_check_name": "Check Name",
+            "ac_set_level": "Set Level"
         },
         "other": {
             "language": "Select Language",
@@ -154,7 +166,8 @@
                 "esp": "ESP",
                 "roles": "Roles",
                 "chat": "Chat",
-                "passive": "Passive"
+                "passive": "Passive",
+                "anticheat": "Anticheat"
             },
             "cards": {
                 "combat": "Combat",
@@ -178,7 +191,10 @@
                 "cosmetics_display": "Cosmetics & Display",
                 "fun": "Fun",
                 "performance": "Performance",
-                "sabotage": "Sabotage"
+                "sabotage": "Sabotage",
+                "anticheat": "Anticheat",
+                "punishment": "Punishment",
+                "checks": "Checks"
             },
             "minimize": "Minimize"
         }

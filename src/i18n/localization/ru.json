@@ -123,7 +123,19 @@
             "flip_skeld_desc": "Меняет местами префабы карт Skeld и Dleks",
             "disable_game_end": "Отключить конец игры",
             "speed_label": "Скорость",
-            "zoom_label": "Зум"
+            "zoom_label": "Зум",
+            "anticheat_enabled": "Включить античит",
+            "anticheat_notify": "Отправлять уведомления",
+            "anticheat_discard": "Отбрасывать неверные RPC",
+            "anticheat_punishment": "Наказание",
+            "ac_enter_vent": "Enter Vent",
+            "ac_exit_vent": "Exit Vent",
+            "ac_snap_to": "SnapTo (Teleport)",
+            "ac_report_dead_body": "Report Dead Body",
+            "ac_exiled": "Exiled",
+            "ac_play_animation": "Play Animation",
+            "ac_check_name": "Check Name",
+            "ac_set_level": "Set Level"
         },
         "other": {
             "language": "Выбрать язык",
@@ -152,7 +164,8 @@
                 "esp": "ESP",
                 "roles": "Роли",
                 "chat": "Чат",
-                "passive": "Пассивные"
+                "passive": "Пассивные",
+                "anticheat": "Античит"
             },
             "cards": {
                 "combat": "Бой",
@@ -176,7 +189,10 @@
                 "cosmetics_display": "Косметика и экран",
                 "fun": "Развлечения",
                 "performance": "Производительность",
-                "sabotage": "Саботаж"
+                "sabotage": "Саботаж",
+                "anticheat": "Античит",
+                "punishment": "Наказание",
+                "checks": "Проверки"
             },
             "minimize": "Свернуть"
         }

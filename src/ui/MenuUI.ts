@@ -10,6 +10,7 @@ import { I18n } from "../i18n/I18n";
 import { Logger } from "../logger/Logger";
 
 import { M3Layout } from "./m3/M3Layout";
+import { AnticheatTab } from "./tabs/AnticheatTab";
 import { HostTab } from "./tabs/HostTab";
 import { LobbyTab } from "./tabs/LobbyTab";
 import { ShipTab } from "./tabs/ShipTab";
@@ -48,22 +49,24 @@ export class MenuUI {
             composer = new Composer(title, desc, layout);
             composer.icon(Constants.MOD_MENU_ICON_BASE64, "Normal");
 
+            stage = "anticheat";
+            layout.addDestination("anticheat", "security", I18n.t("menu.m3.destinations.anticheat"), tab => AnticheatTab.draw(tab));
             stage = "host";
-            layout.addDestination("host", "✦", I18n.t("menu.m3.destinations.host"), tab => HostTab.draw(tab));
+            layout.addDestination("host", "admin_panel_settings", I18n.t("menu.m3.destinations.host"), tab => HostTab.draw(tab));
             stage = "lobby";
-            layout.addDestination("lobby", "♛", I18n.t("menu.m3.destinations.lobby"), tab => LobbyTab.draw(tab));
+            layout.addDestination("lobby", "groups", I18n.t("menu.m3.destinations.lobby"), tab => LobbyTab.draw(tab));
             stage = "ship";
-            layout.addDestination("ship", "▲", I18n.t("menu.m3.destinations.ship"), tab => ShipTab.draw(tab));
+            layout.addDestination("ship", "rocket_launch", I18n.t("menu.m3.destinations.ship"), tab => ShipTab.draw(tab));
             stage = "movement";
-            layout.addDestination("movement", "➤", I18n.t("menu.m3.destinations.movement"), tab => MovementTab.draw(tab));
+            layout.addDestination("movement", "directions_run", I18n.t("menu.m3.destinations.movement"), tab => MovementTab.draw(tab));
             stage = "esp";
-            layout.addDestination("esp", "◉", I18n.t("menu.m3.destinations.esp"), tab => ESPTab.draw(tab));
+            layout.addDestination("esp", "visibility", I18n.t("menu.m3.destinations.esp"), tab => ESPTab.draw(tab));
             stage = "roles";
-            layout.addDestination("roles", "★", I18n.t("menu.m3.destinations.roles"), tab => RolesTab.draw(tab));
+            layout.addDestination("roles", "assignment_ind", I18n.t("menu.m3.destinations.roles"), tab => RolesTab.draw(tab));
             stage = "chat";
-            layout.addDestination("chat", "✉", I18n.t("menu.m3.destinations.chat"), tab => ChatTab.draw(tab));
+            layout.addDestination("chat", "chat", I18n.t("menu.m3.destinations.chat"), tab => ChatTab.draw(tab));
             stage = "passive";
-            layout.addDestination("passive", "✦", I18n.t("menu.m3.destinations.passive"), tab => PassiveTab.draw(tab));
+            layout.addDestination("passive", "tune", I18n.t("menu.m3.destinations.passive"), tab => PassiveTab.draw(tab));
 
             stage = "finish";
             layout.finishBuild();

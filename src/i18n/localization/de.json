@@ -125,7 +125,19 @@
             "flip_skeld_desc": "Tauscht die Skeld- und Dleks-Kartenprefabs",
             "disable_game_end": "Spielende deaktivieren",
             "speed_label": "Geschwindigkeit",
-            "zoom_label": "Zoom"
+            "zoom_label": "Zoom",
+            "anticheat_enabled": "Anticheat aktivieren",
+            "anticheat_notify": "Benachrichtigungen senden",
+            "anticheat_discard": "Ungültige RPCs verwerfen",
+            "anticheat_punishment": "Bestrafung",
+            "ac_enter_vent": "Enter Vent",
+            "ac_exit_vent": "Exit Vent",
+            "ac_snap_to": "SnapTo (Teleport)",
+            "ac_report_dead_body": "Report Dead Body",
+            "ac_exiled": "Exiled",
+            "ac_play_animation": "Play Animation",
+            "ac_check_name": "Check Name",
+            "ac_set_level": "Set Level"
         },
         "other": {
             "language": "Select Language",
@@ -154,7 +166,8 @@
                 "esp": "ESP",
                 "roles": "Rollen",
                 "chat": "Chat",
-                "passive": "Passiv"
+                "passive": "Passiv",
+                "anticheat": "Anticheat"
             },
             "cards": {
                 "combat": "Kampf",
@@ -178,7 +191,10 @@
                 "cosmetics_display": "Kosmetik & Anzeige",
                 "fun": "Spaß",
                 "performance": "Leistung",
-                "sabotage": "Sabotage"
+                "sabotage": "Sabotage",
+                "anticheat": "Anticheat",
+                "punishment": "Bestrafung",
+                "checks": "Prüfungen"
             },
             "minimize": "Minimieren"
         }

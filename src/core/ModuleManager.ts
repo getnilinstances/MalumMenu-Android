@@ -1,5 +1,6 @@
 import { BaseModule } from "./BaseModule";
 
+import { AnticheatModule } from "../modules/Anticheat";
 import { HostModule } from "../modules/Host";
 import { KeyboardModule } from "../modules/Keyboard";
 import { PassiveModule } from "../modules/Passive";
@@ -14,6 +15,7 @@ export class ModuleManager {
     public readonly name = "ModuleManager";
 
     private static modules: BaseModule[] = [
+        new AnticheatModule(),
         new HostModule(),
         new KeyboardModule(),
         new PassiveModule(),

@@ -42,4 +42,17 @@ export const State = {
     flipSkeld: false,
     assignRoles: false,
     assignedRole: "Impostor"
+,
+    anticheatEnabled: true,
+    anticheatNotify: true,
+    anticheatDiscard: true,
+    anticheatPunishment: "None",
+    acEnterVent: true,
+    acExitVent: true,
+    acSnapTo: true,
+    acReportDeadBody: true,
+    acExiled: true,
+    acPlayAnimation: true,
+    acCheckName: true,
+    acSetLevel: true
 };

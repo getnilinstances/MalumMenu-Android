@@ -43,6 +43,7 @@ import { Logger } from "../../logger/Logger";
 import { JavaUtils } from "../../utils/JavaUtils";
 
 import { M3, withAlpha } from "./Theme";
+import { MATERIAL_ICONS_BASE64, MATERIAL_ICON_CODEPOINTS } from "./icons";
 
 type JClass = ReturnType<typeof Java.use>;
 
@@ -128,6 +129,40 @@ function makeText(text: string, sizeSp: number, color: string, options: { bold?:
     return tv;
 }
 
+let iconTypeface: Java.Wrapper | undefined;
+
+function materialTypeface(): Java.Wrapper | undefined {
+    if (iconTypeface) return iconTypeface;
+    try {
+        const File = Java.use("java.io.File");
+        const FileOutputStream = Java.use("java.io.FileOutputStream");
+        const bytes = Api.Base64.decode(Api.JavaString.$new(MATERIAL_ICONS_BASE64), 0);
+        const file = File.$new(app.context.getFilesDir(), "ethereal_material_icons.ttf");
+        const out = FileOutputStream.$new(file);
+        out.write(bytes);
+        out.close();
+        const Typeface = Java.use("android.graphics.Typeface");
+        iconTypeface = Typeface.createFromFile(file) as Java.Wrapper;
+        return iconTypeface;
+    } catch (error) {
+        Logger.warn(`[M3Layout] Failed to load Material Icons font: ${error instanceof Error ? error.message : String(error)}`);
+        return undefined;
+    }
+}
+
+function makeIcon(iconName: string, sizeSp: number, color: string, gravity: number = CENTER): TextView {
+    const codepoint = MATERIAL_ICON_CODEPOINTS[iconName] ?? MATERIAL_ICON_CODEPOINTS["star"];
+    const tv = new TextView(codepoint);
+    tv.textSize = sizeSp;
+    tv.textColor = color;
+    tv.padding = [0, 0, 0, 0];
+    tv.gravity = gravity;
+    tv.instance.setIncludeFontPadding(false);
+    const tf = materialTypeface();
+    if (tf) tv.instance.setTypeface(tf);
+    return tv;
+}
+
 export interface M3Toggle {
     view: View;
     isChecked(): boolean;
@@ -140,8 +175,8 @@ export class M3Card {
         private readonly container: Layout
     ) {}
 
-    toggle(label: string, callback: (checked: boolean) => void, supporting?: string): M3Toggle {
-        return this.layout.createSwitch(this.container, label, supporting, callback);
+    toggle(label: string, callback: (checked: boolean) => void, supporting?: string, initial = false): M3Toggle {
+        return this.layout.createSwitch(this.container, label, supporting, callback, initial);
     }
 
     button(label: string, callback: () => void, options: { style?: "filled" | "tonal" | "outlined"; longCallback?: () => void } = {}): View {
@@ -401,24 +436,16 @@ export class M3Layout extends GenericLayout {
         titleColumn.instance.addView(subtitleView.instance, Layout.LinearLayoutParams(MATCH_PARENT, WRAP_CONTENT));
         topBar.instance.addView(titleColumn.instance, linearParams(0, WRAP_CONTENT, 1));
 
-        this.languageChip = makeText(I18n.getCurrentLocale().toUpperCase(), 13, M3.color.onSecondaryContainer, { bold: true, gravity: CENTER });
-        this.languageChip.padding = [px(14), px(8), px(14), px(8)];
-        this.languageChip.instance.setBackground(rounded(M3.color.secondaryContainer, M3.shape.large));
-        this.languageChip.instance.setClickable(true);
+        this.languageChip = this.makeIconButton("translate", M3.color.onSurfaceVariant);
         this.languageChip.onClickListener = () => this.cycleLocale();
         topBar.instance.addView(this.languageChip.instance, linearParams(WRAP_CONTENT, WRAP_CONTENT, 0, [0, 0, px(8), 0]));
 
-        const minimizeButton = makeText(I18n.t("menu.m3.minimize"), 13, M3.color.onSurface, { bold: true, gravity: CENTER });
-        minimizeButton.padding = [px(14), px(8), px(14), px(8)];
-        minimizeButton.instance.setBackground(rounded(M3.color.surfaceContainerHigh, M3.shape.large));
-        minimizeButton.instance.setClickable(true);
+        const minimizeButton = this.makeIconButton("minimize", M3.color.onSurface);
         minimizeButton.onClickListener = () => this.minimizeMenu();
         topBar.instance.addView(minimizeButton.instance, linearParams(WRAP_CONTENT, WRAP_CONTENT, 0, [0, 0, px(8), 0]));
 
-        this.exitButton = makeText(I18n.t("menu.m3.exit"), 13, M3.color.error, { bold: true, gravity: CENTER });
-        this.exitButton.padding = [px(14), px(8), px(14), px(8)];
-        this.exitButton.instance.setBackground(rounded(withAlpha(M3.color.error, 0.12), M3.shape.large, withAlpha(M3.color.error, 0.5), 1));
-        this.exitButton.instance.setClickable(true);
+        this.exitButton = this.makeIconButton("logout", M3.color.error);
+        this.exitButton.instance.setBackground(rounded(withAlpha(M3.color.error, 0.12), M3.shape.huge, withAlpha(M3.color.error, 0.5), 1));
         this.exitButton.onClickListener = () => {
             Logger.info(`[M3Layout] Exit requested (long press to exit)`);
             try {
@@ -457,6 +484,14 @@ export class M3Layout extends GenericLayout {
         this.me.instance.addView(body.instance, body.layoutParams);
     }
 
+    private makeIconButton(iconName: string, color: string): TextView {
+        const btn = makeIcon(iconName, 22, color, CENTER);
+        btn.padding = [px(9), px(9), px(9), px(9)];
+        btn.instance.setBackground(rounded(M3.color.surfaceContainerHigh, M3.shape.huge));
+        btn.instance.setClickable(true);
+        return btn;
+    }
+
     private minimizeMenu(): void {
         try {
             instance.$icon.visibility = VISIBLE;
@@ -473,7 +508,6 @@ export class M3Layout extends GenericLayout {
         const nextIndex = (currentIndex + 1) % locales.length;
         const nextLocale = locales[nextIndex];
         I18n.changeLocale(nextLocale);
-        this.languageChip.text = nextLocale.toUpperCase();
         const Toast = Java.use("android.widget.Toast");
         const JavaString = Java.use("java.lang.String");
         Toast.makeText(app.context, JavaString.$new(I18n.t("menu.toasts.on_locale_changed", I18n.getLocalisedLanguages()[nextIndex])), 0).show();
@@ -500,7 +534,7 @@ export class M3Layout extends GenericLayout {
         const indicatorParams = linearParams(px(56), px(32));
         indicatorParams.gravity.value = 1; // Gravity.CENTER_HORIZONTAL
 
-        const glyphView = makeText(glyph, 17, M3.color.onSurfaceVariant, { gravity: CENTER });
+        const glyphView = makeIcon(glyph, 22, M3.color.onSurfaceVariant, CENTER);
         indicator.instance.addView(glyphView.instance, frameParams(MATCH_PARENT, MATCH_PARENT));
 
         const label = makeText(title, 11, M3.color.onSurfaceVariant, { bold: true, gravity: CENTER });
@@ -591,9 +625,9 @@ export class M3Layout extends GenericLayout {
     // M3 Expressive widgets
     // ------------------------------------------------------------------
 
-    createSwitch(parent: Layout, label: string, supporting: string | undefined, callback: (checked: boolean) => void): M3Toggle {
+    createSwitch(parent: Layout, label: string, supporting: string | undefined, callback: (checked: boolean) => void, initial = false): M3Toggle {
         const hasSaved = sharedPreferences.contains(label);
-        let checked = hasSaved ? sharedPreferences.getBool(label) : false;
+        let checked = hasSaved ? sharedPreferences.getBool(label) : initial;
 
         const row = new Layout(Api.LinearLayout);
         row.orientation = HORIZONTAL;
