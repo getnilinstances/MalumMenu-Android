@@ -1,12 +1,12 @@
 export const Constants = {
-    VERSION: "2.1.1",
+    VERSION: "3.0.0",
     MOD_MENU_ICON_URL: "https://www.innersloth.com/wp-content/uploads/2022/11/ModStamp.png",
 
-    GITHUB_URL: "https://github.com/AstralKitsune/MalumMenu-Android",
-    GITHUB_RELEASES_URL: "https://github.com/AstralKitsune/MalumMenu-Android/releases/latest",
-    GITHUB_CHANGELOG_URL: "https://github.com/AstralKitsune/MalumMenu-Android/blob/main/docs/CHANGELOG.md",
+    GITHUB_URL: "https://github.com/getnilinstances/MalumMenu-Android",
+    GITHUB_RELEASES_URL: "https://github.com/getnilinstances/MalumMenu-Android/releases/latest",
+    GITHUB_CHANGELOG_URL: "https://github.com/getnilinstances/MalumMenu-Android/blob/main/docs/CHANGELOG.md",
     DISCORD_URL: "https://discord.gg/ue9x6TnMC3",
-    MALUMMENU_URL: "https://github.com/scp222thj/MalumMenu",
+    PC_VERSION_URL: "https://github.com/scp222thj/MalumMenu",
 
     UNITY_LOGGING: false,
 } as const;

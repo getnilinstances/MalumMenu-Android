@@ -1,60 +1,60 @@
-import { add, CENTER, ObsidianLayout } from "frida-java-menu";
-
 import { I18n } from "../../i18n/I18n";
 import { State } from "../../data/State";
 import { UwUifyModule } from "../../modules/UwUify";
 import { UnityUtils } from "../../utils/UnityUtils";
 import { ModuleManager } from "../../core/ModuleManager";
 import { PassiveModule } from "../../modules/Passive";
+import { TweaksModule } from "../../modules/Tweaks";
+import type { VelocityTab } from "../velocity/VelocityLayout";
 
 export class PassiveTab {
-    static draw(layout: ObsidianLayout) {
-        const passive = layout.textView(I18n.t("menu.tabs.passive"));
-        passive.gravity = CENTER;
-        add(passive);
-
-        add(
-            layout.toggle(I18n.t("menu.functions.unlock_cosmetics"), (state: boolean) => {
+    static draw(general: VelocityTab, extras: VelocityTab) {
+        general.card(I18n.t("menu.velocity.cards.cosmetics_display"), card => {
+            card.toggle(I18n.t("menu.functions.unlock_cosmetics"), (state: boolean) => {
                 State.unlockCosmetics = state;
-            })
-        );
+            });
 
-        add(
-            layout.toggle(
+            card.toggle(
                 I18n.t("menu.functions.full_resolution"),
                 UnityUtils.run((state: boolean) => {
                     ModuleManager.get(PassiveModule)?.toggleFullResolution(state);
                 })
-            )
-        );
+            );
 
-        add(
-            layout.toggle(I18n.t("menu.functions.no_penalties"), (state: boolean) => {
+            card.toggle(I18n.t("menu.functions.no_penalties"), (state: boolean) => {
                 State.noPenalties = state;
-            })
-        );
+            });
 
-        add(
-            layout.toggle(I18n.t("menu.functions.disable_analytics"), (state: boolean) => {
+            card.toggle(I18n.t("menu.functions.disable_analytics"), (state: boolean) => {
                 State.disableAnalytics = state;
-            })
-        );
+            });
+        });
 
-        add(
-            layout.toggle(
+        extras.card(I18n.t("menu.velocity.cards.fun"), card => {
+            card.toggle(
                 I18n.t("menu.functions.uwuify"),
                 UnityUtils.run((state: boolean) => {
                     State.uwuifyMode = state;
                     ModuleManager.get(UwUifyModule)?.toggleUwUify(state);
                 })
-            )
-        );
+            );
 
-        add(
-            layout.toggle(I18n.t("menu.functions.keyboard_mode"), (state: boolean) => {
+            card.toggle(I18n.t("menu.functions.keyboard_mode"), (state: boolean) => {
                 State.keyboardMode = state;
-            })
-        );
-        add(layout.textView(I18n.t("menu.functions.keyboard_mode_note")));
+            });
+
+            card.textView(I18n.t("menu.functions.keyboard_mode_note"));
+        });
+
+        // Hydra-inspired: UnlockFPS
+        extras.card(I18n.t("menu.velocity.cards.performance"), card => {
+            card.toggle(
+                I18n.t("menu.functions.unlock_fps"),
+                UnityUtils.run((state: boolean) => {
+                    State.unlockFps = state;
+                    ModuleManager.get(TweaksModule)?.setUnlockFps(state);
+                })
+            );
+        });
     }
 }

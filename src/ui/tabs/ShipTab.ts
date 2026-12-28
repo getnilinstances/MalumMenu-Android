@@ -1,55 +1,44 @@
-import { add, CENTER, ObsidianLayout } from "frida-java-menu";
-
 import { I18n } from "../../i18n/I18n";
 import { State } from "../../data/State";
 import { ModuleManager } from "../../core/ModuleManager";
 import { UnityUtils } from "../../utils/UnityUtils";
 import { ShipModule } from "../../modules/Ship";
+import type { VelocityTab } from "../velocity/VelocityLayout";
 
 export class ShipTab {
-    static draw(layout: ObsidianLayout) {
-        const ship = layout.textView(I18n.t("menu.tabs.ship"));
-        ship.gravity = CENTER;
-        add(ship);
-
-        add(
-            layout.button(
+    static draw(meeting: VelocityTab, vents: VelocityTab) {
+        meeting.card(I18n.t("menu.velocity.cards.meeting"), card => {
+            card.button(
                 I18n.t("menu.functions.call_meeting"),
                 UnityUtils.run(() => ModuleManager.get(ShipModule)?.callMeeting())
-            )
-        );
+            );
+        });
 
-        add(
-            layout.button(
+        meeting.card(I18n.t("menu.velocity.cards.sabotage"), card => {
+            card.button(
                 I18n.t("menu.functions.sabotage_reactor"),
                 UnityUtils.run(() => ModuleManager.get(ShipModule)?.sabotageReactor())
-            )
-        );
+            );
 
-        add(
-            layout.button(
+            card.button(
                 I18n.t("menu.functions.open_sabotage_map"),
                 UnityUtils.run(() => ModuleManager.get(ShipModule)?.openSabotageMap())
-            )
-        );
+            );
+        });
 
-        add(
-            layout.toggle(I18n.t("menu.functions.unlock_vents"), (state: boolean) => {
+        vents.card(I18n.t("menu.velocity.cards.vents"), card => {
+            card.toggle(I18n.t("menu.functions.unlock_vents"), (state: boolean) => {
                 State.unlockVents = state;
-            })
-        );
+            });
 
-        add(
-            layout.button(
+            card.button(
                 I18n.t("menu.functions.kick_vents"),
                 UnityUtils.run(() => ModuleManager.get(ShipModule)?.kickVents())
-            )
-        );
+            );
 
-        add(
-            layout.toggle(I18n.t("menu.functions.walk_in_vents"), (state: boolean) => {
+            card.toggle(I18n.t("menu.functions.walk_in_vents"), (state: boolean) => {
                 State.walkInVents = state;
-            })
-        );
+            });
+        });
     }
 }

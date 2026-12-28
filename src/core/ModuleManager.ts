@@ -5,6 +5,7 @@ import { KeyboardModule } from "../modules/Keyboard";
 import { PassiveModule } from "../modules/Passive";
 import { PlayerModule } from "../modules/Player";
 import { ShipModule } from "../modules/Ship";
+import { TweaksModule } from "../modules/Tweaks";
 import { UwUifyModule } from "../modules/UwUify";
 
 import { Logger } from "../logger/Logger";
@@ -19,6 +20,7 @@ export class ModuleManager {
         new PassiveModule(),
         new PlayerModule(),
         new ShipModule(),
+        new TweaksModule(),
         new UwUifyModule()
     ];
 

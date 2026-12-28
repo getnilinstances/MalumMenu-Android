@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - Ethereal (unreleased)
+
+### Added
+
+- Ethereal rebranding: new name, titles, package metadata, APK/release naming and Ethereal menu branding
+- Velocity-styled GUI: rail navigation, top-bar tabs with animated pill, card columns, animated toggles,
+  inline sliders, select boxes, search dialog, five selectable themes and Velocity-derived color palette
+- Hydra-inspired features: No Ladder Cooldown, No Zipline Cooldown, See Ghosts, Infinite Interaction Range,
+  No Shapeshift Animation, Unlimited Emergency Meetings, Disable Game End, Disable Meetings, Disable Vent Cleaning,
+  Disable Ziplines, Disable Spore Triggers and Unlock FPS
+- Gradle APK signing for debug and release builds (`signDebugApk`, `signReleaseApk`, `verifyApk`) with
+  credentials supplied through environment variables or an untracked `keystore.properties`
+
+### Changed
+
+- APK build pipeline now signs the patched APK through Gradle and verifies the signature before uploading/releasing
+- CI release artifacts are named `Ethereal.apk` / `ethereal-agent`
+
 ## [Unreleased]
 
 ### Added

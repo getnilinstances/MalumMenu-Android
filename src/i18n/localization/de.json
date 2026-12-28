@@ -6,8 +6,60 @@
     },
     "menu": {
         "info": {
-            "title": "MalumMenu",
-            "desc": "v{0} ({1}) — Erstellt von Astral"
+            "title": "Ethereal",
+            "desc": "v{0} ({1}) — Velocity UI"
+        },
+        "velocity": {
+            "search": "Suchen",
+            "search_hint": "Ich möchte finden...",
+            "no_results": "keine Ergebnisse",
+            "ok": "OK",
+            "cancel": "Abbrechen",
+            "pages": {
+                "movement": "Bewegung",
+                "esp": "ESP",
+                "roles": "Rollen",
+                "ship": "Schiff",
+                "chat": "Chat",
+                "host": "Host",
+                "passive": "Passiv",
+                "other": "Andere",
+                "debug": "Debug"
+            },
+            "tabs": {
+                "main": "haupt",
+                "visuals": "visuell",
+                "camera": "kamera",
+                "meeting": "meeting",
+                "vents": "vents",
+                "general": "allgemein",
+                "extras": "extras",
+                "system": "system"
+            },
+            "cards": {
+                "movement": "bewegung",
+                "speed": "geschwindigkeit",
+                "cooldowns": "abklingzeiten",
+                "player_info": "spielerinfo",
+                "visibility": "sichtbarkeit",
+                "camera": "kamera",
+                "tasks": "aufgaben",
+                "roles": "rollen",
+                "self": "selbst",
+                "meeting": "meeting",
+                "sabotage": "sabotage",
+                "vents": "vents",
+                "chat": "chat",
+                "host": "host",
+                "lobby": "lobby",
+                "cosmetics_display": "kosmetik & anzeige",
+                "fun": "spaß",
+                "performance": "leistung",
+                "language": "sprache",
+                "links": "links",
+                "system": "system",
+                "actions": "aktionen"
+            }
         },
         "tabs": {
             "debug": "<b>——— Debug ———</b>",
@@ -26,15 +78,21 @@
             "noclip": "NoClip",
             "custom_speed": "Use Custom Speed",
             "speed_val": "Custom Speed: {0} / 20",
+            "no_ladder_cooldown": "Kein Leiter-Cooldown",
+            "no_zipline_cooldown": "Kein Zipline-Cooldown",
 
             "see_player_info": "Spielerinformationen anzeigen",
             "see_roles": "Rollen anzeigen",
             "no_shadows": "Keine Schatten",
             "reveal_votes": "Stimmen aufdecken",
+            "see_ghosts": "Geister anzeigen",
             "custom_zoom": "Use Custom Zoom",
             "zoom_val": "Custom Zoom: {0} / 30",
 
             "complete_my_tasks": "Complete My Tasks",
+            "infinite_interaction_range": "Unendliche Interaktionsreichweite",
+            "no_shapeshift_animation": "Keine Shapeshift-Animation",
+            "unlimited_meetings": "Unbegrenzte Notfall-Meetings",
 
             "call_meeting": "Call Meeting",
             "sabotage_reactor": "Sabotiere Reaktor",
@@ -48,6 +106,11 @@
             "no_kill_cooldown": "Kein Kill Cooldown",
             "force_start_game": "Starte Spiel",
             "skip_meeting": "Überspringe Meeting",
+            "no_game_end": "Spielende deaktivieren",
+            "disable_meetings": "Meetings deaktivieren",
+            "disable_vent_clean": "Vent-Reinigung deaktivieren",
+            "disable_zipline": "Ziplines deaktivieren",
+            "disable_spore_triggers": "Sporen-Auslöser deaktivieren",
 
             "unlock_cosmetics": "Unlock Cosmetics",
             "full_resolution": "Volle Auflösung",
@@ -56,13 +119,14 @@
 
             "uwuify": "UwU?",
             "keyboard_mode": "Tastatur-Modus",
-            "keyboard_mode_note": "Benötigt eine physische Tastatur. Touch-Steuerung funktioniert möglicherweise nicht."
+            "keyboard_mode_note": "Benötigt eine physische Tastatur. Touch-Steuerung funktioniert möglicherweise nicht.",
+            "unlock_fps": "FPS entsperren"
         },
         "other": {
             "language": "Select Language",
             "github_url": "GitHub Repository (Leave a star!)",
             "discord_url": "Discord Server",
-            "malummenu_url": "Check Out MalumMenu for PC!",
+            "pc_version_url": "MalumMenu für PC",
             "changelog": "Öffne Changelog"
         },
         "toasts": {

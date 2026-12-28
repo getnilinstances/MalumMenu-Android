@@ -1,37 +1,34 @@
 import Java from "frida-java-bridge";
 
-import { add, CENTER, ObsidianLayout, toast } from "frida-java-menu";
+import { toast } from "frida-java-menu";
 
 import { I18n } from "../../i18n/I18n";
 import { JavaUtils } from "../../utils/JavaUtils";
 import { UnityUtils } from "../../utils/UnityUtils";
+import type { VelocityTab } from "../velocity/VelocityLayout";
 
 export class DebugTab {
-    static draw(layout: ObsidianLayout) {
-        const debugTab = layout.textView(I18n.t("menu.tabs.debug"));
-        debugTab.gravity = CENTER;
-        add(debugTab);
+    static draw(tab: VelocityTab) {
+        tab.card(I18n.t("menu.velocity.cards.system"), card => {
+            const debugText = [
+                `Frida v${Frida.version} (runtime: ${Script.runtime})`,
+                `Unity version: ${Il2Cpp.unityVersion}`,
+                `Android version: ${Java.androidVersion}`,
+                `Architecture: ${Process.arch}`,
+                `Platform: ${Process.platform}`,
+                `PID: ${Process.id}`
+            ];
+            for (const text of debugText) {
+                card.textView(text);
+            }
+        });
 
-        const debugText = [
-            `Frida v${Frida.version} (runtime: ${Script.runtime})`,
-            `Unity version: ${Il2Cpp.unityVersion}`,
-            `Android version: ${Java.androidVersion}`,
-            `Architecture: ${Process.arch}`,
-            `Platform: ${Process.platform}`,
-            `PID: ${Process.id}`
-        ];
-        for (const text of debugText) {
-            add(layout.textView(text));
-        }
-
-        add(
-            layout.button(I18n.t("menu.functions.go_to_main_menu"), () => {
+        tab.card(I18n.t("menu.velocity.cards.actions"), card => {
+            card.button(I18n.t("menu.functions.go_to_main_menu"), () => {
                 UnityUtils.LoadScene("MainMenu");
-            })
-        );
+            });
 
-        add(
-            layout.button(
+            card.button(
                 "Exit game",
                 () => {
                     toast(I18n.t("menu.toasts.exit_game"), 0);
@@ -39,7 +36,7 @@ export class DebugTab {
                 () => {
                     JavaUtils.exitFromApp();
                 }
-            )
-        );
+            );
+        });
     }
 }

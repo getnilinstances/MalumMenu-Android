@@ -1,4 +1,4 @@
-# Script to edit AndroidManifest.xml and add SYSTEM_ALERT_WINDOW permission required for MalumMenu-Android
+# Script to edit AndroidManifest.xml and add SYSTEM_ALERT_WINDOW permission required for Ethereal
 
 import pathlib
 import sys

@@ -16,11 +16,16 @@ jobs:
     - uses: actions/setup-java@v6
       with:
         distribution: temurin
-        java-version: '25'
+        java-version: '21'
 
-    - run: |
+    - name: Install build tools + Gradle
+      run: |
         sudo apt-get update
         sudo apt-get install aapt adb apksigner zipalign expect
+        wget -q -O /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
+        sudo unzip -q /tmp/gradle.zip -d /opt
+        sudo ln -sf /opt/gradle-8.10.2/bin/gradle /usr/local/bin/gradle
+        gradle --version
 
     - name: Install python dependencies
       run: |
@@ -48,18 +53,42 @@ jobs:
       run: |
         chmod +x tools/inject_script.sh
         tools/inject_script.sh
-        mv data/AmongUs.objection.apk data/MalumMenu.apk
+        mv data/AmongUs.objection.apk data/Ethereal-patched.apk
+
+    - name: Sign APK (Gradle)
+      env:
+        ETHEREAL_KEYSTORE_BASE64: ${{ secrets.ETHEREAL_KEYSTORE_BASE64 }}
+        ETHEREAL_KEYSTORE_PASSWORD: ${{ secrets.ETHEREAL_KEYSTORE_PASSWORD }}
+        ETHEREAL_KEY_ALIAS: ${{ secrets.ETHEREAL_KEY_ALIAS }}
+        ETHEREAL_KEY_PASSWORD: ${{ secrets.ETHEREAL_KEY_PASSWORD }}
+      run: |
+        set -euo pipefail
+        if [ -n "${ETHEREAL_KEYSTORE_BASE64:-}" ]; then
+          echo "$ETHEREAL_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/ethereal-release.keystore"
+          chmod 600 "$RUNNER_TEMP/ethereal-release.keystore"
+          export ETHEREAL_KEYSTORE_FILE="$RUNNER_TEMP/ethereal-release.keystore"
+          gradle --no-daemon --console=plain signReleaseApk -PinputApk=data/Ethereal-patched.apk -PoutputApk=data/Ethereal.apk
+        else
+          echo "::warning::Release signing secrets are not configured; signing the APK with the debug keystore"
+          gradle --no-daemon --console=plain signDebugApk -PinputApk=data/Ethereal-patched.apk -PoutputApk=data/Ethereal.apk
+        fi
+        rm -f "$RUNNER_TEMP/ethereal-release.keystore"
+
+    - name: Verify APK signature
+      run: gradle --no-daemon --console=plain verifyApk -Papk=data/Ethereal.apk
 
     - name: Upload script artifact
       uses: actions/upload-artifact@v7
       with:
+        name: ethereal-agent
         path: dist/agent.js
         archive: false
 
     - name: Upload APK artifact
       uses: actions/upload-artifact@v7
       with:
-        path: data/MalumMenu.apk
+        name: Ethereal.apk
+        path: data/Ethereal.apk
         archive: false
 
     - name: Publish release
@@ -70,12 +99,12 @@ jobs:
         VERSION=$(grep -oP 'VERSION:\s*"\K[^"]+' src/data/Constants.ts)
         TAG="v${VERSION}-${GITHUB_SHA::7}"
         if gh release view "$TAG" >/dev/null 2>&1; then
-          gh release upload "$TAG" data/MalumMenu.apk dist/agent.js --clobber
+          gh release upload "$TAG" data/Ethereal.apk dist/agent.js --clobber
           gh release edit "$TAG" --latest
         else
-          gh release create "$TAG" data/MalumMenu.apk dist/agent.js \
+          gh release create "$TAG" data/Ethereal.apk dist/agent.js \
             --target "$GITHUB_SHA" \
-            --title "MalumMenu-Android $TAG" \
+            --title "Ethereal $TAG" \
             --generate-notes \
             --latest
         fi

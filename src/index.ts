@@ -14,12 +14,12 @@ import { MenuUI } from "./ui/MenuUI";
 
 import { UnityUtils } from "./utils/UnityUtils";
 
-class MalumMenu {
+class Ethereal {
     static init() {
         Logger.debug("Script Loaded");
         Il2Cpp.perform(() => {
             Logger.debug("IL2CPP Loaded");
-            Logger.infoGreen(`MalumMenu ${Constants.VERSION}, Game Version: ${Il2Cpp.application.version!}`);
+            Logger.infoGreen(`Ethereal ${Constants.VERSION}, Game Version: ${Il2Cpp.application.version!}`);
             I18n.init();
             AssemblyHelper.init();
             UnityLogger.init();
@@ -31,4 +31,4 @@ class MalumMenu {
 }
 
 // Frida will wait for init to return before it lets the game execute its entrypoint
-MalumMenu.init();
+Ethereal.init();

@@ -6,8 +6,60 @@
     },
     "menu": {
         "info": {
-            "title": "MalumMenu",
-            "desc": "v{0} ({1}) — Created by Astral"
+            "title": "Ethereal",
+            "desc": "v{0} ({1}) — Velocity UI"
+        },
+        "velocity": {
+            "search": "Search",
+            "search_hint": "i want to find...",
+            "no_results": "no results",
+            "ok": "OK",
+            "cancel": "Cancel",
+            "pages": {
+                "movement": "Movement",
+                "esp": "ESP",
+                "roles": "Roles",
+                "ship": "Ship",
+                "chat": "Chat",
+                "host": "Host",
+                "passive": "Passive",
+                "other": "Other",
+                "debug": "Debug"
+            },
+            "tabs": {
+                "main": "main",
+                "visuals": "visuals",
+                "camera": "camera",
+                "meeting": "meeting",
+                "vents": "vents",
+                "general": "general",
+                "extras": "extras",
+                "system": "system"
+            },
+            "cards": {
+                "movement": "movement",
+                "speed": "speed",
+                "cooldowns": "cooldowns",
+                "player_info": "player info",
+                "visibility": "visibility",
+                "camera": "camera",
+                "tasks": "tasks",
+                "roles": "roles",
+                "self": "self",
+                "meeting": "meeting",
+                "sabotage": "sabotage",
+                "vents": "vents",
+                "chat": "chat",
+                "host": "host",
+                "lobby": "lobby",
+                "cosmetics_display": "cosmetics & display",
+                "fun": "fun",
+                "performance": "performance",
+                "language": "language",
+                "links": "links",
+                "system": "system",
+                "actions": "actions"
+            }
         },
         "tabs": {
             "debug": "<b>——— Debug ———</b>",
@@ -26,15 +78,21 @@
             "noclip": "NoClip",
             "custom_speed": "Use Custom Speed",
             "speed_val": "Custom Speed: {0} / 20",
+            "no_ladder_cooldown": "No Ladder Cooldown",
+            "no_zipline_cooldown": "No Zipline Cooldown",
 
             "see_player_info": "See Player Info",
             "see_roles": "See Roles",
             "no_shadows": "No Shadows",
             "reveal_votes": "Reveal Votes",
+            "see_ghosts": "See Ghosts",
             "custom_zoom": "Use Custom Zoom",
             "zoom_val": "Custom Zoom: {0} / 30",
 
             "complete_my_tasks": "Complete My Tasks",
+            "infinite_interaction_range": "Infinite Interaction Range",
+            "no_shapeshift_animation": "No Shapeshift Animation",
+            "unlimited_meetings": "Unlimited Emergency Meetings",
 
             "call_meeting": "Call Meeting",
             "sabotage_reactor": "Sabotage Reactor",
@@ -48,6 +106,11 @@
             "no_kill_cooldown": "No Kill Cooldown",
             "force_start_game": "Force Start Game",
             "skip_meeting": "Skip Meeting",
+            "no_game_end": "Disable Game End",
+            "disable_meetings": "Disable Meetings",
+            "disable_vent_clean": "Disable Vent Cleaning",
+            "disable_zipline": "Disable Ziplines",
+            "disable_spore_triggers": "Disable Spore Triggers",
 
             "unlock_cosmetics": "Unlock Cosmetics",
             "full_resolution": "Full Resolution",
@@ -56,13 +119,14 @@
 
             "uwuify": "UwU?",
             "keyboard_mode": "Keyboard Mode",
-            "keyboard_mode_note": "Requires a physical keyboard. Touch controls may not work."
+            "keyboard_mode_note": "Requires a physical keyboard. Touch controls may not work.",
+            "unlock_fps": "Unlock FPS"
         },
         "other": {
             "language": "Select Language",
             "github_url": "GitHub Repository (Leave a star!)",
             "discord_url": "Discord Server",
-            "malummenu_url": "Check Out MalumMenu for PC!",
+            "pc_version_url": "MalumMenu for PC",
             "changelog": "Open Changelog"
         },
         "toasts": {

@@ -26,3 +26,9 @@ data/
 # frida-il2cpp-bridge dumps
 dump/
 app_process64/
+
+# APK signing secrets and keystores (never commit)
+keystore.properties
+*.keystore
+*.jks
+.signing/

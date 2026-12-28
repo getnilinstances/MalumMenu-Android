@@ -20,5 +20,19 @@ export const State = {
     noPenalties: false,
     disableAnalytics: false,
     uwuifyMode: false,
-    keyboardMode: false
+    keyboardMode: false,
+
+    // Hydra-inspired features
+    seeGhosts: false,
+    noLadderCooldown: false,
+    noZiplineCooldown: false,
+    unlockFps: false,
+    unlimitedMeetings: false,
+    noShapeshiftAnimation: false,
+    infiniteInteractionRange: false,
+    noGameEnd: false,
+    disableMeetings: false,
+    disableVentClean: false,
+    disableZipline: false,
+    disableSporeTriggers: false
 };

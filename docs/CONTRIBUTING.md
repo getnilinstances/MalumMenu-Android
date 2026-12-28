@@ -1,4 +1,4 @@
-# How to contribute to MalumMenu-Android
+# How to contribute to Ethereal
 
 Thank you for investing your time in contributing to our project!
 
@@ -23,11 +23,11 @@ Issues and Pull requests are the types of contributions we accept.
 
 #### Create a new issue
 
-If you've found something that should be updated, search open issues to see if someone else has reported the same thing. If it's something new, open an issue using a [template](https://github.com/AstralKitsune/MalumMenu-Android/issues/new/choose). We'll use the issue to have a conversation about the problem you want to fix.
+If you've found something that should be updated, search open issues to see if someone else has reported the same thing. If it's something new, open an issue using a [template](https://github.com/AstralKitsune/Ethereal/issues/new/choose). We'll use the issue to have a conversation about the problem you want to fix.
 
 #### Solve an issue
 
-Scan through our [existing issues](https://github.com/AstralKitsune/MalumMenu-Android/issues) to find one that interests you. You can narrow down the search using `labels` as filters. As a general rule, we don’t assign issues to anyone. If you find an issue to work on, you are welcome to open a PR with a fix.
+Scan through our [existing issues](https://github.com/AstralKitsune/Ethereal/issues) to find one that interests you. You can narrow down the search using `labels` as filters. As a general rule, we don’t assign issues to anyone. If you find an issue to work on, you are welcome to open a PR with a fix.
 
 ### 🛠️ Pull requests
 
@@ -57,7 +57,7 @@ You should always review your own pull request first, before marking it as ready
 
 # Community translations
 
-JSON translation files are located in the [`src/i18n/localization`](https://github.com/AstralKitsune/MalumMenu-Android/tree/main/src/i18n/localization) directory.
+JSON translation files are located in the [`src/i18n/localization`](https://github.com/AstralKitsune/Ethereal/tree/main/src/i18n/localization) directory.
 If you want to contribute a new translation, create a JSON file with the name of the language (e.g. `fr.json` for French) and add your translations in the same format as the existing files.
 
 If you notice any mistakes or inconsistencies in the existing translations, feel free to open a pull request with your fixes.
@@ -87,7 +87,7 @@ Source: https://frida.re/docs/gadget/
 
 The interactions can be customized with a configuration file.
 
-Because injected mode requires root, it's not suitable for the common MalumMenu-Android user.
+Because injected mode requires root, it's not suitable for the common Ethereal user.
 
 ## Embedding frida-gadget
 
@@ -114,12 +114,12 @@ Under the hood, these tools make use of other, more specialized tools, for examp
 - `apktool` or `APKEditor` to extract and rebuild APK files
 - `jarsigner` or `apksigner` for signing the APKs so they can be installed on phones
 
-Before repackaging the APK, the permission to display over other apps also needs to be added by modifying `AndroidManifest.xml` so MalumMenu-Android can display itself on top of the game.
+Before repackaging the APK, the permission to display over other apps also needs to be added by modifying `AndroidManifest.xml` so Ethereal can display itself on top of the game.
 
 (If we're using the listen interaction, we also need to add `android.permission.INTERNET` so frida-gadget can expose the interface for the PC to connect to. Among Us already has the INTERNET permission, so we actually don't have to do this.
 In script mode, this wouldn't be needed anyway as the script works fully standalone without connecting to a frida-server)
 
-Optionally, the package name can be changed so MalumMenu-Android can be installed alongside the original game. This is done by setting `package="com.AstralKitsune.MalumMenu"` in `AndroidManifest.xml`.
+Optionally, the package name can be changed so Ethereal can be installed alongside the original game. This is done by setting `package="com.AstralKitsune.MalumMenu"` in `AndroidManifest.xml`.
 
 The app's display name can also be changed by setting `<string name="app_name">MalumMenu</string>` in `res/values/strings.xml`.
 

@@ -77,6 +77,10 @@ export class I18n {
         return this.format(value, ...args);
     }
 
+    static getCurrentLocale(): string {
+        return this.currentLocale;
+    }
+
     static getLocalisedLanguages(): string[] {
         return this.supportedLocales.map(locale => {
             return this.t(`languages.${locale}`);

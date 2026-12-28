@@ -1,21 +1,22 @@
 {
-    "name": "malummenu-android",
-    "description": "Android Among Us cheat using FRIDA and frida-il2cpp-bridge",
+    "name": "ethereal-android",
+    "description": "Ethereal \u2014 Android Among Us cheat using Frida, frida-il2cpp-bridge and a Velocity-styled UI",
     "author": "AstralKitsune",
     "keywords": [
         "frida",
         "il2cpp",
         "unity",
         "amongus",
-        "modmenu"
+        "modmenu",
+        "ethereal"
     ],
-    "homepage": "https://github.com/AstralKitsune/MalumMenu-Android#readme",
+    "homepage": "https://github.com/getnilinstances/MalumMenu-Android#readme",
     "repository": {
         "type": "git",
-        "url": "https://github.com/AstralKitsune/MalumMenu-Android.git"
+        "url": "https://github.com/getnilinstances/MalumMenu-Android.git"
     },
     "bugs": {
-        "url": "https://github.com/AstralKitsune/MalumMenu-Android/issues"
+        "url": "https://github.com/getnilinstances/MalumMenu-Android/issues"
     },
     "license": "GPL-3.0",
     "main": "src/index.ts",
@@ -27,7 +28,10 @@
         "spawn": "frida -U gadget -l dist/agent.js",
         "spawn:server": "frida -U \"Among Us\" -l dist/agent.js",
         "lint": "eslint \"src/**\"",
-        "prettier": "prettier --write \"src/**\""
+        "prettier": "prettier --write \"src/**\"",
+        "sign:debug": "gradle --no-daemon signDebugApk",
+        "sign:release": "gradle --no-daemon signReleaseApk",
+        "verify:apk": "gradle --no-daemon verifyApk"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
